@@ -6,7 +6,7 @@ When adopting types, developers might start by using `sorbet-typed`, `sorbet-rai
 2. [Remove other solutions](#remove-other-solutions)
 3. [Add Tapioca](#add-tapioca)
 4. [Run Tapioca init](#run-tapioca-init)
-5. [Run Tapioca generate](#run-tapioca-generate)
+5. [Run Tapioca gem](#run-tapioca-gem)
 6. [Run Tapioca DSL](#run-tapioca-dsl)
 7. [Run Tapioca todo](#run-tapioca-todo)
 8. [Bump strictness on files](#bump-strictness-on-files)
@@ -39,11 +39,11 @@ end
 
 Re-initialize the `sorbet` folder structure with `bundle exec tapioca init`. You still need to run this step if you kept the shims around.
 
-### Run Tapioca generate
+### Run Tapioca gem
 
 This step is the iterative process to generate the RBIs necessary for your application's gems. This part may vary depending on your setup.
 
-1. Run `bin/tapioca generate`. This generates RBIs for the gems in your application
+1. Run `bin/tapioca gem`. This generates RBIs for the gems in your application (Use `--all` flag to **regenerate** RBIs for all gems)
 2. Try to run the type checker (`bundle exec srb tc`)
 3. If you notice that definitions are missing for gems, you might need to add the gem for which those definitions belong to in `sorbet/tapioca/require.rb`. Before manually adding requires, try running `bin/tapioca require` so that Tapioca can figure out the requires. If this still does not work, proceed to write manual requires
 4. After requiring the gems inside that file, go back to 1. until there are no more errors coming from gems
