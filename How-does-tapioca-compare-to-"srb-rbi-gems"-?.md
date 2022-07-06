@@ -2,7 +2,7 @@
 
 `srb rbi gems` does indeed generate RBI files for gems and historically both `tapioca` and the `srb` tool date back to the same in-house Stripe code snippet for generating RBIs for gems. So, there are a lot of overlaps.
 
-However, we have taken a slightly different route in building `tapioca` than the Sorbet team has with `srb rbi gems` that we feel make a big difference.
+However, we have taken a slightly different route in building `tapioca gems` than the Sorbet team has with `srb rbi gems` that we feel make a big difference.
 
 1. With `tapioca`, you are in complete control over which gems get loaded and how. We provide both `prerequire` and `postrequire` files that can do `require` calls so that you have the option to load all the code that you need RBI generation for into memory. `tapioca` handles the rest. You will need this for any gem that is marked `require: false` in the `Gemfile` and/or for any non-default part of a gem that you are requiring in your codebase explicitly. 
 
