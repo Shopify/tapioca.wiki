@@ -1,17 +1,26 @@
 ### Commands mapping between `srb rbi` and `tapioca`
 
-| srb                          | tapioca                            |
-| :--------------------------: | :--------------------------------: |
-| `srb init`                   | `tapioca init`                     |
-| `srb rbi config`             | `tapioca config`                   |
-| `srb rbi sorbet-typed`       | `tapioca annotations`              |
-| `srb rbi gems`               | `tapioca gems`                     |
-| `srb rbi hidden-definitions` | Partially covered by `tapioca dsl` |
-| `srb rbi todo`               | `tapioca todo`                     |
-| `srb rbi suggest-typed`      | Delegated to `spoom bump`          |
-| `srb rbi find-gem-rbis`      | Folded inside `tapioca gems`       |
+| srb                          | tapioca                                           |
+| :--------------------------: | :-----------------------------------------------: |
+| `srb init`                   | [`tapioca init`][tapioca-init]                    |
+| `srb rbi config`             | [`tapioca config`][tapioca-config]                |
+| `srb rbi sorbet-typed`       | [`tapioca annotations`][tapioca-annotations]      |
+| `srb rbi gems`               | [`tapioca gems`][tapioca-gems]                    |
+| `srb rbi hidden-definitions` | Partially covered by [`tapioca dsl`][tapioca-dsl] |
+| `srb rbi todo`               | [`tapioca todo`][tapioca-todo]                    |
+| `srb rbi suggest-typed`      | Delegated to [`spoom bump`][spoom-bump]           |
+| `srb rbi find-gem-rbis`      | Folded inside `tapioca gems`                      |
 
 The description of each Tapioca command can be found in the [README](https://github.com/Shopify/tapioca).
+
+[tapioca-init]: https://github.com/Shopify/tapioca#getting-started
+[tapioca-config]: https://github.com/Shopify/tapioca#getting-started
+[tapioca-annotations]: https://github.com/Shopify/tapioca#pulling-rbi-annotations-from-remote-sources
+[tapioca-gems]: https://github.com/Shopify/tapioca#generating-rbi-files-for-gems
+[tapioca-dsl]: https://github.com/Shopify/tapioca#generating-rbi-files-for-rails-and-other-dsls
+[tapioca-todo]: https://github.com/Shopify/tapioca#rbi-files-for-missing-constants-and-methods
+[spoom-bump]: https://github.com/Shopify/spoom#change-the-sigil-used-in-files
+ 
 
 ### Comparison between `srb rbi gems` and `tapioca gems`
 
