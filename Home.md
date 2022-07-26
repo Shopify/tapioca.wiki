@@ -1,1 +1,2 @@
-Welcome to the tapioca wiki!
+* [How does Tapioca compare to `srb rbi`?](https://github.com/Shopify/tapioca/wiki/How-does-Tapioca-compare-to-%60srb-rbi%60%3F)
+* [Migrating to Tapioca](https://github.com/Shopify/tapioca/wiki/Migrating-to-Tapioca)
