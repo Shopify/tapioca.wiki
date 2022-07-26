@@ -5,11 +5,9 @@ When adopting types, developers might start by using `sorbet-typed`, `sorbet-rai
 1. [Remove current RBIs](#remove-current-rbis)
 2. [Remove other solutions](#remove-other-solutions)
 3. [Add Tapioca](#add-tapioca)
-4. [Run Tapioca init](#run-tapioca-init)
-5. [Run Tapioca gem](#run-tapioca-gem)
-6. [Run Tapioca DSL](#run-tapioca-dsl)
-7. [Run Tapioca todo](#run-tapioca-todo)
-8. [Bump strictness on files](#bump-strictness-on-files)
+4. [Run `tapioca init`](#run-tapioca-init)
+5. [Run `tapioca dsl`](#run-tapioca-dsl) (optional)
+6. [Bump strictness on files](#bump-strictness-on-files)
 
 ### 1. Remove current RBIs
 
@@ -37,22 +35,24 @@ end
 
 And run `bundle update`.
 
-### 4. Run Tapioca init
+### 4. Run `tapioca init`
 
-Re-initialize the `sorbet` folder structure with `bundle exec tapioca init`. You still need to run this step if you kept the shims around.
+This will:
 
-### 5. Run Tapioca gem
+1. Create the configuration file for Sorbet, configuration file for Tapioca and the require.rb file
+2. Install the binstub for Tapioca in your app's `bin/` folder, so that you can use `bin/tapioca` to run commands in your app
+3. Pull the community RBI annotations from the central repository matching your app's gems
+4. Generate the RBIs for your app's gems
+5. Generate the RBI file for missing constants
 
-This step is the iterative process to generate the RBIs necessary for your application's gems. This part may vary depending on your setup.
+See the [Getting started](https://github.com/Shopify/tapioca#getting-started) section in Tapioca's README for more details.
 
-1. Run `bin/tapioca gem --all`. This generates RBIs for the gems in your application
-2. Try to run the type checker (`bundle exec srb tc`)
-3. If you notice that definitions are missing for gems, you might need to add the gem for which those definitions belong to in `sorbet/tapioca/require.rb`. Before manually adding requires, try running `bin/tapioca require` so that Tapioca can figure out the requires. If this still does not work, proceed to write manual requires
-4. After requiring the gems inside that file, go back to 1. until there are no more errors coming from gems
+### 5. Run `tapioca dsl` (optional)
 
-### 6. Run Tapioca DSL
+With all the gem RBIs in place, now Tapioca can generate DSL RBIs.
 
-With all the gem RBIs in place, now Tapioca can generate DSL RBIs. DSL RBIs are definitions that only exist in runtime. For example,
+DSL RBIs are definitions that only exist in runtime. For example:
+
 ```rb
 class Post < ApplicationRecord
   # Belongs to will create a few methods in this class
@@ -63,29 +63,22 @@ class Post < ApplicationRecord
   belongs_to :author
 end
 ```
+
 Run `bin/tapioca dsl` to generate the runtime definitions for your application.
 
-While going through steps 5. and 6., you might realize that some shims have become obsolete or incorrect. Make sure to edit or remove existing shims that are causing errors.
+See the [Generating RBI files for Rails and other DSLs](https://github.com/Shopify/tapioca#generating-rbi-files-for-rails-and-other-dsls) section in Tapioca's README for more details.
 
-### 7. Run Tapioca todo
-
-After steps 5. and 6., if there are still errors for missing definitions, you may want to try bringing back the shims you saved for later.
-
-If the previous shims do not satisfy all errors, you can also skip fixing them for later with the todo command. Running `bin/tapioca todo` will generate a file with empty definitions, and allows developers to track which definitions are still missing. This is optional, you might want to actually write the complete signatures in shims.
-
-### 8. Bump strictness on files
+### 6. Bump strictness on files
 
 After all the RBIs are generated and no type errors are occurring, some files might actually be ready to move from `typed: false` to `typed: true`. [Spoom](https://github.com/Shopify/spoom) can automatically bump files to `true` if doing so produces no new typing errors. 
 
 To bump all possible files to `true`, simply run `bundle exec spoom bump`. Read Spoom's documentation for more information: [Spoom - Change the sigil used in files](https://github.com/Shopify/spoom#change-the-sigil-used-in-files)
+
+Done! Your application should be all set and type checking should pass.
  
-
-
 ### Things that do not need to happen
 
 Here are some things that do not need to be run for the migration (or ever in some cases).
 
 1. `bundle exec srb rbi hidden-definitions`: not necessary at all, ever
 2. `bundle exec srb rbi suggest-typed`: not necessary at all, ever. Prefer `bundle exec spoom bump`
-
-Done! Your application should be all set and type checking should pass.
